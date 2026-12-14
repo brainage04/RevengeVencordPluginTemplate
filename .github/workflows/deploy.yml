@@ -10,13 +10,13 @@ on:
 
 jobs:
   test:
-    uses: brainage04/AstroShell/.github/workflows/package-test.yml@895df72f03367865d58e32dae2302a7c5ecd4cca # v0.9.0
+    uses: brainage04/AstroShell/.github/workflows/package-test.yml@00803c248519aa531997c97754c085feb39c16ba # v0.10.0
     permissions:
       contents: read
 
   deploy:
     needs: test
-    uses: brainage04/AstroShell/.github/workflows/site-deploy.yml@895df72f03367865d58e32dae2302a7c5ecd4cca # v0.9.0
+    uses: brainage04/AstroShell/.github/workflows/site-deploy.yml@00803c248519aa531997c97754c085feb39c16ba # v0.10.0
     with:
       path: site
     permissions:

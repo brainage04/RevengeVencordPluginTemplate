@@ -26,7 +26,7 @@ The helper copies the build inputs to scratch and names the plugin Sample Plugin
 
 ## Evidence
 
-Require exit zero, two `dist/index.js: OK` lines and `true` for the changed hash. This covers the template author workflow, not loading either Discord client.
+Require exit zero, two `dist/index.js: OK` lines, `true` for the changed hash and `site/dist/index.js: OK` after the site build. This covers local packaging and the install files, not loading either Discord client.
 
 ## Cleanup
 

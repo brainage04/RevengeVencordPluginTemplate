@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p /srv/agent-ssd1/scratch/RevengeVencordPluginTemplate
+root=$(mktemp -d -p /srv/agent-ssd1/scratch/RevengeVencordPluginTemplate)
+trap 'rm -r -- "$root"' EXIT
+cp -R scripts revenge common package.json package-lock.json "$root/"
+cd "$root"
+jq '.name="Sample Plugin" | .description="Local sample"' revenge/manifest.json >manifest.new
+mv manifest.new revenge/manifest.json
+npm ci --no-fund --no-audit
+set -x
+npm run build
+jq -e '.name == "Sample Plugin" and .description == "Local sample" and .main == "index.js"' dist/manifest.json
+node --check dist/index.js
+jq -er '.hash + "  dist/index.js"' dist/manifest.json | sha256sum -c -
+first=$(jq -er .hash dist/manifest.json)
+sed -i 's/RevengeVencordPluginTemplate/Sample Plugin/g' revenge/src/index.ts
+npm run build
+jq -e --arg first "$first" '.hash != $first' dist/manifest.json
+jq -er '.hash + "  dist/index.js"' dist/manifest.json | sha256sum -c -

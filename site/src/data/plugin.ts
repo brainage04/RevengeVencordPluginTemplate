@@ -1,4 +1,3 @@
-/** Page content for this plugin. Keep it in step with the plugin's code in `revenge/`, `vencord/` and `common/`. */
 export interface Card {
   title: string;
   /** Plain text; spans in backticks render as code. */
@@ -21,13 +20,10 @@ export interface PluginPage {
   /** GitHub repository name; also the Pages base path (`https://brainage04.github.io/<repository>/`). */
   repository: string;
   summary: string;
-  /** The Vencord entry file in the repository root. */
   vencordEntry: 'index.ts' | 'index.tsx';
   /** Folder name under Vencord's `src/userplugins/`, as in DiscordPluginInstaller's catalog. */
   vencordDirectory: string;
-  /** The card grid: a title naming what the cards describe (what it does, how to use it, how it works). */
   cards: { title: string; items: Card[] };
-  /** The same settings exist on Revenge and Vencord unless `settingsNote` says otherwise. */
   settings: Setting[];
   settingsNote?: string;
   sections: Section[];

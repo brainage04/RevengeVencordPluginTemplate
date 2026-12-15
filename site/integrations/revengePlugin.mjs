@@ -4,17 +4,9 @@ import { join } from 'node:path';
 import { URL, fileURLToPath } from 'node:url';
 
 const VIRTUAL_ID = 'virtual:revenge-plugin';
-// Plugin sources whose changes trigger a rebuild while `astro dev` runs.
 const WATCHED = ['revenge', 'common', 'scripts'];
 
-/**
- * Builds the Revenge plugin in the repository root (`npm run build` there writes `dist/manifest.json` and
- * `dist/index.js`) and exposes that directory as `virtual:revenge-plugin`, which the `/manifest.json` and
- * `/index.js` routes serve. Runs on `astro dev` and `astro build`; installs the root dependencies first when
- * they are missing (a fresh clone or CI).
- *
- * @returns {import('astro').AstroIntegration}
- */
+/** @returns {import('astro').AstroIntegration} */
 export default function revengePlugin() {
   /** @type {string} */
   let pluginRoot;

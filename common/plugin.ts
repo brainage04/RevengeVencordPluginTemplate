@@ -14,7 +14,7 @@ export const DEFAULT_CONFIG: PluginConfig = {
     showStartMessage: true
 };
 
-export function buildStartMessage(pluginName: string, configuredMessage: string) {
-    const message = configuredMessage.trim() || DEFAULT_CONFIG.message;
+export function buildStartMessage(pluginName: string, configuredMessage: unknown) {
+    const message = (typeof configuredMessage === "string" && configuredMessage.trim()) || DEFAULT_CONFIG.message;
     return `${pluginName}: ${message}`;
 }

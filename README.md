@@ -31,7 +31,7 @@ Create a repository from this template (**Use this template** on GitHub), then c
 
 ```bash
 npm ci
-npm test        # tests for the shared code in common/
+npm test        # builds and tests the Revenge settings screen and shared code
 npm run build   # Revenge build: dist/manifest.json and dist/index.js
 ```
 

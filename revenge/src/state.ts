@@ -11,6 +11,6 @@ import { DEFAULT_CONFIG, type PluginConfig } from "../../common/plugin";
 export const pluginStorage = storage as PluginConfig;
 
 export function initializeStorage() {
-    pluginStorage.message ??= DEFAULT_CONFIG.message;
-    pluginStorage.showStartMessage ??= DEFAULT_CONFIG.showStartMessage;
+    if (typeof pluginStorage.message !== "string") pluginStorage.message = DEFAULT_CONFIG.message;
+    if (typeof pluginStorage.showStartMessage !== "boolean") pluginStorage.showStartMessage = DEFAULT_CONFIG.showStartMessage;
 }

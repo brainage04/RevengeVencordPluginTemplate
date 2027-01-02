@@ -2,9 +2,11 @@
   "name": "revenge-vencord-plugin-template",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node scripts/build-revenge.mjs",
+    "pretest": "npm run build",
     "test": "tsx --test common/*.test.ts"
   },
   "devDependencies": {
